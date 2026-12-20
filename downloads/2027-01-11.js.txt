@@ -1,0 +1,30 @@
+// TCP, porte og pålidelig levering · JavaScript
+// Gem filen, og kør den med Node.js. Eksemplerne bruger kun lokale data.
+// Ændr én ting ad gangen, gem, og kør filen igen.
+
+// Mandag · Hvad er TCP, en port og en byte?
+{
+  const mål = {ip:"198.51.100.8", port:443}
+  console.log(mål.port)
+}
+// Før ændringen skal du se 443
+// Din tur · Skift porten til 80. Hvad er uændret?
+
+// Tirsdag · Hvordan får jeg teksten i rigtig rækkefølge?
+{
+  const dele = [{nr:2,tekst:"jr"},{nr:0,tekst:"ve"}]
+  dele.sort((a,b) => a.nr-b.nr)
+  console.log(dele.map(d => d.tekst).join(""))
+}
+// Før ændringen skal du se vejr
+// Din tur · Byt om på delenes placering i listen. Kør igen.
+
+// Onsdag · Hvad gør TCP, når data mangler?
+{
+  const modtaget = [0,1,3]
+  let næste = 0
+  while (modtaget.includes(næste)) næste++
+  console.log(næste)
+}
+// Før ændringen skal du se 2
+// Din tur · Tilføj position 2 og se, hvordan næste forventede position flytter sig.

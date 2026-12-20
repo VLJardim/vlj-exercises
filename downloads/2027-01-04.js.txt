@@ -1,0 +1,31 @@
+// IP-pakker, routere og rutevalg · JavaScript
+// Gem filen, og kør den med Node.js. Eksemplerne bruger kun lokale data.
+// Ændr én ting ad gangen, gem, og kør filen igen.
+
+// Mandag · Hvad er en IP-pakke og en router?
+{
+  const pakke = {fra:"192.0.2.1", til:"198.51.100.8", data:"Hej"}
+  console.log(pakke.til)
+}
+// Før ændringen skal du se 198.51.100.8
+// Din tur · Skift indholdet fra Hej til Vejr. Ændrer destinationen sig?
+
+// Tirsdag · Hvordan vælger routeren næste hop?
+{
+  const ruter = {"198.51.100.8":"Router B"}
+  const mål = "198.51.100.8"
+  console.log(ruter[mål] ?? "Standardrute")
+}
+// Før ændringen skal du se Router B
+// Din tur · Prøv 203.0.113.5 og tilføj så en rute til den.
+
+// Onsdag · Hvorfor kan pakken ikke køre i ring for evigt?
+{
+  let ttl = 2
+  for (const router of ["A","B","C"]) {
+    ttl--
+    if (ttl === 0) { console.log("Stop ved " + router); break }
+  }
+}
+// Før ændringen skal du se Stop ved B
+// Din tur · Sæt TTL til 3. Hvor stopper pakken nu?

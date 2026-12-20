@@ -1,0 +1,33 @@
+// JSON, datavalidering og fejlfinding · JavaScript
+// Gem filen, og kør den med Node.js. Eksemplerne bruger kun lokale data.
+// Ændr én ting ad gangen, gem, og kør filen igen.
+
+// Mandag · Hvad er headers, body og JSON?
+{
+  const svar = {type:"application/json", body:'{"grader":7}'}
+  console.log(svar.type)
+}
+// Før ændringen skal du se application/json
+// Din tur · Find nøglen og værdien i svarteksten.
+
+// Tirsdag · Hvordan bliver JSON til grader på skærmen?
+{
+  const body = '{"dage":[{"grader":7},{"grader":0}]}'
+  const vejr = JSON.parse(body)
+  console.log(vejr.dage[0].grader + " °C")
+}
+// Før ændringen skal du se 7 °C
+// Din tur · Vælg den anden dag ved at skifte indeks til 1.
+
+// Onsdag · Fra webadresse til vejrudsigt – hvor går det galt?
+{
+  const svar = {status:200, body:'{"grader":0}'}
+  if (!svar) console.log("Intet svar")
+  else if (svar.status !== 200) console.log("HTTP " + svar.status)
+  else {
+    const t = JSON.parse(svar.body).grader
+    console.log(typeof t === "number" ? t + " °C" : "Mangler data")
+  }
+}
+// Før ændringen skal du se 0 °C
+// Din tur · Prøv body med teksten {}, dernæst status 404 og til sidst null som hele svaret.

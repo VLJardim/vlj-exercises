@@ -1,0 +1,28 @@
+// Webadresser, DNS og forbindelser · JavaScript
+// Gem filen, og kør den med Node.js. Eksemplerne bruger kun lokale data.
+// Ændr én ting ad gangen, gem, og kør filen igen.
+
+// Mandag · Hvad er værtsnavnet i en webadresse?
+{
+  const url = new URL("https://eksempel.dk/vejr")
+  console.log(url.hostname)
+}
+// Før ændringen skal du se eksempel.dk
+// Din tur · Skift /vejr til /kort. Hvorfor er værtsnavnet det samme?
+
+// Tirsdag · Hvordan finder DNS en IP-adresse?
+{
+  const dns = {"eksempel.dk":"192.0.2.1"}
+  console.log(dns["eksempel.dk"])
+}
+// Før ændringen skal du se 192.0.2.1
+// Din tur · Prøv et navn, der mangler i tabellen. Tilføj derefter selv navnet.
+
+// Onsdag · Hvorfor åbner siden stadig ikke?
+{
+  const ip = "192.0.2.1"
+  const forbindelse = false
+  console.log(ip && forbindelse ? "Åben" : "Lukket")
+}
+// Før ændringen skal du se Lukket
+// Din tur · Skift false til true. Prøv så med en tom IP-streng.

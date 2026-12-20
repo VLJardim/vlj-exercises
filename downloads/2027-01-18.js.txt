@@ -1,0 +1,28 @@
+// HTTP, API-kald og statuskoder · JavaScript
+// Gem filen, og kør den med Node.js. Eksemplerne bruger kun lokale data.
+// Ændr én ting ad gangen, gem, og kør filen igen.
+
+// Mandag · Hvad er en HTTP-forespørgsel og et svar?
+{
+  const kald = {metode:"GET", sti:"/vejr"}
+  console.log(kald.metode + " " + kald.sti)
+}
+// Før ændringen skal du se GET /vejr
+// Din tur · Skift stien til /byer. Hvad beder klienten nu om?
+
+// Tirsdag · Hvordan beder jeg om vejret i én by?
+{
+  const url = new URL("https://eksempel.dk/vejr")
+  url.searchParams.set("by","Ribe")
+  console.log(url.pathname + url.search)
+}
+// Før ændringen skal du se /vejr?by=Ribe
+// Din tur · Prøv New York og se, hvad der sker med mellemrummet.
+
+// Onsdag · Hvorfor er en 404 noget andet end en timeout?
+{
+  const svar = {status:404}
+  console.log(svar === null ? "Intet svar" : "HTTP " + svar.status)
+}
+// Før ændringen skal du se HTTP 404
+// Din tur · Skift først til {status:200} og derefter null.
