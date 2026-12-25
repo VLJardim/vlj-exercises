@@ -1,0 +1,140 @@
+TECH ABCs · Ugen fra 2026-12-28
+
+Vælg bare én dag. Hver fil virker for sig selv.
+Har du aldrig prøvet at kode? Start med trin 1.
+Har du allerede Node.js og VS Code? Hop til trin 3.
+
+1. Pak filerne ud på din computer
+
+Windows
+Åbn Stifinder og find ZIP-filen i Overførsler. Højreklik på den,
+vælg Udpak alle (Extract All) og derefter Udpak. Åbn den nye mappe.
+
+Mac
+Åbn Finder og gå til Overførsler. Dobbeltklik på ZIP-filen, hvis
+den ikke allerede er pakket ud. Åbn mappen med de fire filer.
+
+Du skal kunne se LAES-MIG.txt og tre .js-filer i samme mappe.
+Står der .zip eller Temp i stien til filen i VS Code? Så har du måske
+åbnet en midlertidig kopi. Luk den, og åbn den udpakkede mappe i stedet.
+Dobbeltklik gerne på LAES-MIG.txt. Åbn selve koden som vist i trin 3.
+
+2. Hent to gratis programmer første gang
+
+Du kan læse en .js-fil som almindelig tekst i Notesblok eller TextEdit.
+Her bruger vi Visual Studio Code (VS Code) til at ændre JavaScript-koden.
+Node.js er det program, der kører koden og viser resultatet.
+
+Node.js
+Gå til https://nodejs.org/en/download og vælg LTS, den version der
+får support i længere tid. Vælg dit system og hent installationsfilen.
+På Windows åbner du Windows Installer (.msi). På Mac åbner du
+macOS Installer (.pkg). Følg vejledningen og behold standardvalgene.
+
+VS Code
+Gå til https://code.visualstudio.com/download
+På Windows vælger du Windows User Installer. Åbn den hentede .exe,
+og følg vejledningen. På Mac åbner du den hentede fil, pakker den
+ud, hvis det er nødvendigt, og trækker Visual Studio Code til Programmer.
+
+Luk VS Code helt, hvis det var åbent, og start det igen.
+Du behøver hverken en konto, ekstra udvidelser eller npm-pakker.
+
+3. Åbn mappen, og prøv Node.js
+
+I VS Code vælger du File > Open Folder (Filer > Åbn mappe).
+Vælg den udpakkede mappe med alle fire filer. Klik på 01-mandag.js
+i listen til venstre. Hvis du ser Restricted Mode, kan du læse
+koden først. Giv kun en mappe tillid, hvis du stoler på indholdet.
+
+Vælg Terminal > New Terminal (Ny terminal). Nu åbner der et felt
+nederst, hvor du kan skrive kommandoer. Klik der, skriv linjen herunder,
+og tryk på Enter. Kommandoen skal ikke ind i selve filen.
+
+    node --version
+
+Ser du et tal, der starter med v, f.eks. v24.0.0? Så virker Node.js.
+
+4. Vælg dagens fil
+
+Klik på filen i venstre side. Skriv kun kommandoen til den dag,
+du vil prøve, i terminalen. Tryk på Enter. Du får ét svar.
+
+Mandag · Terminologi · Hvad sker der, når jeg skriver en webadresse?
+    node 01-mandag.js
+    Du skal se eksempel.dk
+
+Tirsdag · 101 · Hvordan finder DNS en IP-adresse?
+    node 02-tirsdag.js
+    Du skal se 192.0.2.1
+
+Onsdag · Case · Hvorfor kunne man ikke nå Facebooks DNS-servere?
+    node 03-onsdag.js
+    Du skal se Ingen rute
+
+5. Prøv selv
+
+Ret kun i koden. Linjer med // er forklaringer.
+
+01-mandag.js
+Find det her i koden
+    https://eksempel.dk/vejr
+Skift det til
+    https://eksempel.dk/kort
+Gem med Ctrl+S på Windows eller Cmd+S på Mac.
+Klik i terminalen, og kør node 01-mandag.js igen.
+
+Nu står der eksempel.dk.
+Du skiftede stien. Værtsnavnet er stadig det samme.
+Prøv også at skifte https://eksempel.dk/kort
+til https://andet.invalid/kort. Gem og kør igen. Nu får du andet.invalid.
+
+02-tirsdag.js
+Find det her i koden
+    const navn = "eksempel.dk"
+Skift det til
+    const navn = "vejr.invalid"
+Gem med Ctrl+S på Windows eller Cmd+S på Mac.
+Klik i terminalen, og kør node 02-tirsdag.js igen.
+
+Nu står der Ukendt navn.
+Tabellen spiller rollen som en lille telefonbog. Der står kun eksempel.dk
+i den.
+
+03-onsdag.js
+Find det her i koden
+    const kanNåServer = false
+Skift det til
+    const kanNåServer = true
+Gem med Ctrl+S på Windows eller Cmd+S på Mac.
+Klik i terminalen, og kør node 03-onsdag.js igen.
+
+Nu står der Ukendt navn.
+Nu kan vi nå tabellen og se, at navnet mangler. Før var der ingen vej hen
+til den. En rigtig fejlbesked fortæller os ikke nødvendigvis hvorfor.
+
+Hvis du går i stå
+
+• “node is not recognized” eller “command not found”
+  Luk VS Code helt, åbn det igen og prøv node --version. Hvis du stadig
+  får fejlen, så tjek, at du har installeret Node.js fra trin 2.
+
+• “Cannot find module” efterfulgt af filnavnet
+  Skriv dir på Windows eller ls på Mac, og tryk på Enter.
+  Ser du dagens fil? Ellers skal du åbne den rigtige mappe
+  med File > Open Folder og oprette en ny terminal.
+
+• Du har kun en fil, der ender på .js.txt
+  Det er en oversigt med links. Hent ZIP-filen i tabellen på
+  https://github.com/VLJardim/vlj-exercises og pak den ud.
+
+• “SyntaxError”
+  Tjek anførselstegn, kommaer og parenteser i den linje, du rettede.
+  Fortryd med Ctrl+Z (Mac: Cmd+Z), gem og kør igen. Du kan også
+  pakke ZIP-filen ud i en ny mappe og begynde forfra.
+
+• Intet har ændret sig
+  Gem filen, og kør kommandoen igen. Kig på den nyeste linje.
+  Tjek, om du har ændret koden eller bare en kommentar med // foran.
+  Blå streger under danske ord kan være stavekontrol. Se i terminalen,
+  om programmet faktisk melder en fejl.

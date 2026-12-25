@@ -1,69 +1,7 @@
-// Tech ABCs | 2027-01-11 | Start her
-//
-// Er det første gang? Pak ZIP-filen ud. Åbn LAES-MIG.txt i mappen.
-// Der står, hvordan du installerer Node.js og åbner mappen i VS Code.
-// Læs også guiden på https://github.com/VLJardim/vlj-exercises
-//
-// Klar? Vælg Terminal > New Terminal i VS Code. Skriv
-//     node 2027-01-11.js
-// Tryk på Enter. Du skal se disse tre linjer i terminalen.
-//     443
-//     198.51.100.8:443
-//     443 HTTPS / 443 SSH
-//
-// Linjer med // er forklaringer. Ret kun i koden under dem.
-// const giver en værdi et navn. console.log viser noget i terminalen.
-// Start med mandag. Gem med Ctrl+S på Windows eller Cmd+S på Mac.
-// Klik i terminalen, tryk på pil op og så Enter for at køre igen.
-// Sammenlign kun den linje, du arbejder med. De andre øvelser kører også.
+Hent alle tre øvelser og guiden her
+https://raw.githubusercontent.com/VLJardim/vlj-exercises/main/downloads/2027-01-11.zip
 
-// Øvelse 1 af 3 · Mandag · Terminologi · Hvad er en TCP-port?
-// Se på linje 1 i resultatet. Før du retter noget, står der 443.
-// Find denne tekst i koden til mandag
-//     console.log(mål.port)
-// Skift den til
-//     console.log(mål.ip)
-// Gem og kør igen. Hvad tror du, der står på linje 1 nu?
-{
-  const mål = {ip:"198.51.100.8", port:443}
-  console.log(mål.port)
-}
-// Linje 1 efter ændringen · 198.51.100.8
-// Du bad om IP-adressen. Portnummeret står stadig i feltet port.
-
-// Øvelse 2 af 3 · Tirsdag · 101 · Skift porten. Hvad sker der med IP-adressen?
-// Se på linje 2 i resultatet. Før du retter noget, står der 198.51.100.8:443.
-// Find denne tekst i koden til tirsdag
-//     const port = 443
-// Skift den til
-//     const port = 80
-// Gem og kør igen. Hvad tror du, der står på linje 2 nu?
-{
-  const ip = "198.51.100.8"
-  const port = 443
-  console.log(ip + ":" + port)
-}
-// Linje 2 efter ændringen · 198.51.100.8:80
-// Kun nummeret efter kolon blev ændret. Det er porten.
-
-// Øvelse 3 af 3 · Onsdag · Case · Betyder port 443 altid en hjemmeside?
-// Se på linje 3 i resultatet. Før du retter noget, står der 443 HTTPS / 443 SSH.
-// Find denne tekst i koden til onsdag
-//     k.port + " " + k.protokol
-// Skift den til
-//     k.port
-// Gem og kør igen. Hvad tror du, der står på linje 3 nu?
-{
-  const kort = [{port:443, protokol:"HTTPS"}, {port:443, protokol:"SSH"}]
-  console.log(kort.map(k => k.port + " " + k.protokol).join(" / "))
-}
-// Linje 3 efter ændringen · 443 / 443
-// Nu ser du to ens numre. Du kan ikke afgøre ud fra nummeret alene, om
-// forbindelsen bruger SSH eller HTTPS.
-
-// Ugens udfordring
-// Skjul feltet protokol i udskriften. Hvad kan du stadig afgøre?
-//
-// GitHub viser, hvordan SSH på ssh.github.com kan bruge port 443, som du
-// også møder ved HTTPS.
-// Kilde · https://docs.github.com/en/authentication/troubleshooting-ssh/using-ssh-over-the-https-port
+Læs én dag ad gangen
+https://raw.githubusercontent.com/VLJardim/vlj-exercises/main/downloads/2027-01-11/01-mandag.js
+https://raw.githubusercontent.com/VLJardim/vlj-exercises/main/downloads/2027-01-11/02-tirsdag.js
+https://raw.githubusercontent.com/VLJardim/vlj-exercises/main/downloads/2027-01-11/03-onsdag.js

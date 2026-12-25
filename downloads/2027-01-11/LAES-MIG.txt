@@ -1,0 +1,137 @@
+TECH ABCs · Ugen fra 2027-01-11
+
+Vælg bare én dag. Hver fil virker for sig selv.
+Har du aldrig prøvet at kode? Start med trin 1.
+Har du allerede Node.js og VS Code? Hop til trin 3.
+
+1. Pak filerne ud på din computer
+
+Windows
+Åbn Stifinder og find ZIP-filen i Overførsler. Højreklik på den,
+vælg Udpak alle (Extract All) og derefter Udpak. Åbn den nye mappe.
+
+Mac
+Åbn Finder og gå til Overførsler. Dobbeltklik på ZIP-filen, hvis
+den ikke allerede er pakket ud. Åbn mappen med de fire filer.
+
+Du skal kunne se LAES-MIG.txt og tre .js-filer i samme mappe.
+Står der .zip eller Temp i stien til filen i VS Code? Så har du måske
+åbnet en midlertidig kopi. Luk den, og åbn den udpakkede mappe i stedet.
+Dobbeltklik gerne på LAES-MIG.txt. Åbn selve koden som vist i trin 3.
+
+2. Hent to gratis programmer første gang
+
+Du kan læse en .js-fil som almindelig tekst i Notesblok eller TextEdit.
+Her bruger vi Visual Studio Code (VS Code) til at ændre JavaScript-koden.
+Node.js er det program, der kører koden og viser resultatet.
+
+Node.js
+Gå til https://nodejs.org/en/download og vælg LTS, den version der
+får support i længere tid. Vælg dit system og hent installationsfilen.
+På Windows åbner du Windows Installer (.msi). På Mac åbner du
+macOS Installer (.pkg). Følg vejledningen og behold standardvalgene.
+
+VS Code
+Gå til https://code.visualstudio.com/download
+På Windows vælger du Windows User Installer. Åbn den hentede .exe,
+og følg vejledningen. På Mac åbner du den hentede fil, pakker den
+ud, hvis det er nødvendigt, og trækker Visual Studio Code til Programmer.
+
+Luk VS Code helt, hvis det var åbent, og start det igen.
+Du behøver hverken en konto, ekstra udvidelser eller npm-pakker.
+
+3. Åbn mappen, og prøv Node.js
+
+I VS Code vælger du File > Open Folder (Filer > Åbn mappe).
+Vælg den udpakkede mappe med alle fire filer. Klik på 01-mandag.js
+i listen til venstre. Hvis du ser Restricted Mode, kan du læse
+koden først. Giv kun en mappe tillid, hvis du stoler på indholdet.
+
+Vælg Terminal > New Terminal (Ny terminal). Nu åbner der et felt
+nederst, hvor du kan skrive kommandoer. Klik der, skriv linjen herunder,
+og tryk på Enter. Kommandoen skal ikke ind i selve filen.
+
+    node --version
+
+Ser du et tal, der starter med v, f.eks. v24.0.0? Så virker Node.js.
+
+4. Vælg dagens fil
+
+Klik på filen i venstre side. Skriv kun kommandoen til den dag,
+du vil prøve, i terminalen. Tryk på Enter. Du får ét svar.
+
+Mandag · Terminologi · Hvad er en TCP-port?
+    node 01-mandag.js
+    Du skal se 443
+
+Tirsdag · 101 · Skift porten. Hvad sker der med IP-adressen?
+    node 02-tirsdag.js
+    Du skal se 198.51.100.8:443
+
+Onsdag · Case · Betyder port 443 altid en hjemmeside?
+    node 03-onsdag.js
+    Du skal se 443 HTTPS / 443 SSH
+
+5. Prøv selv
+
+Ret kun i koden. Linjer med // er forklaringer.
+
+01-mandag.js
+Find det her i koden
+    console.log(mål.port)
+Skift det til
+    console.log(mål.ip)
+Gem med Ctrl+S på Windows eller Cmd+S på Mac.
+Klik i terminalen, og kør node 01-mandag.js igen.
+
+Nu står der 198.51.100.8.
+Du bad om IP-adressen. Portnummeret står stadig i feltet port.
+
+02-tirsdag.js
+Find det her i koden
+    const port = 443
+Skift det til
+    const port = 80
+Gem med Ctrl+S på Windows eller Cmd+S på Mac.
+Klik i terminalen, og kør node 02-tirsdag.js igen.
+
+Nu står der 198.51.100.8:80.
+Kun nummeret efter kolon blev ændret. Det er porten.
+
+03-onsdag.js
+Find det her i koden
+    k.port + " " + k.protokol
+Skift det til
+    k.port
+Gem med Ctrl+S på Windows eller Cmd+S på Mac.
+Klik i terminalen, og kør node 03-onsdag.js igen.
+
+Nu står der 443 / 443.
+Nu ser du to ens numre. Du kan ikke afgøre ud fra nummeret alene, om
+forbindelsen bruger SSH eller HTTPS.
+
+Hvis du går i stå
+
+• “node is not recognized” eller “command not found”
+  Luk VS Code helt, åbn det igen og prøv node --version. Hvis du stadig
+  får fejlen, så tjek, at du har installeret Node.js fra trin 2.
+
+• “Cannot find module” efterfulgt af filnavnet
+  Skriv dir på Windows eller ls på Mac, og tryk på Enter.
+  Ser du dagens fil? Ellers skal du åbne den rigtige mappe
+  med File > Open Folder og oprette en ny terminal.
+
+• Du har kun en fil, der ender på .js.txt
+  Det er en oversigt med links. Hent ZIP-filen i tabellen på
+  https://github.com/VLJardim/vlj-exercises og pak den ud.
+
+• “SyntaxError”
+  Tjek anførselstegn, kommaer og parenteser i den linje, du rettede.
+  Fortryd med Ctrl+Z (Mac: Cmd+Z), gem og kør igen. Du kan også
+  pakke ZIP-filen ud i en ny mappe og begynde forfra.
+
+• Intet har ændret sig
+  Gem filen, og kør kommandoen igen. Kig på den nyeste linje.
+  Tjek, om du har ændret koden eller bare en kommentar med // foran.
+  Blå streger under danske ord kan være stavekontrol. Se i terminalen,
+  om programmet faktisk melder en fejl.
