@@ -1,31 +1,33 @@
-// IP-pakker, routere og rutevalg · JavaScript
-// Gem filen, og kør den med Node.js. Eksemplerne bruger kun lokale data.
-// Ændr én ting ad gangen, gem, og kør filen igen.
+// Tech ABCs · 2027-01-04
+// Kør med node 2027-01-04.js. Lokale modeller med eksempler. Ingen netværkskald.
 
-// Mandag · Hvad er en IP-pakke og en router?
+// Mandag · Terminologi · Hvad er en IP-pakke og en router?
 {
-  const pakke = {fra:"192.0.2.1", til:"198.51.100.8", data:"Hej"}
+  const pakke = {til:"198.51.100.8", data:"Hej"}
   console.log(pakke.til)
 }
-// Før ændringen skal du se 198.51.100.8
-// Din tur · Skift indholdet fra Hej til Vejr. Ændrer destinationen sig?
+// Forventet · 198.51.100.8
+// Din tur · Skift kun data. Hvilket felt skal routeren bruge?
 
-// Tirsdag · Hvordan vælger routeren næste hop?
+// Tirsdag · 101 · Hvor sender routeren pakken hen?
 {
   const ruter = {"198.51.100.8":"Router B"}
   const mål = "198.51.100.8"
   console.log(ruter[mål] ?? "Standardrute")
 }
-// Før ændringen skal du se Router B
-// Din tur · Prøv 203.0.113.5 og tilføj så en rute til den.
+// Forventet · Router B
+// Din tur · Skift mål til "203.0.113.5". Gæt resultatet, før du kører igen.
 
-// Onsdag · Hvorfor kan pakken ikke køre i ring for evigt?
+// Onsdag · Case · Hvordan havnede YouTubes pakker det forkerte sted?
 {
-  let ttl = 2
-  for (const router of ["A","B","C"]) {
-    ttl--
-    if (ttl === 0) { console.log("Stop ved " + router); break }
-  }
+  // Begge ruter matcher allerede samme destination. Flere præfiksbit giver et snævrere match.
+  const match = [{bit:22, via:"A"}, {bit:24, via:"B"}]
+  const valgt = match.sort((a,b) => b.bit - a.bit)[0]
+  console.log(valgt.via)
 }
-// Før ændringen skal du se Stop ved B
-// Din tur · Sæt TTL til 3. Hvor stopper pakken nu?
+// Forventet · B
+// Din tur · Fjern posten med 24 bit. Her sammenligner vi kun præfikslængder for to kendte match.
+
+// Ugens udfordring · Fjern den mest specifikke rute. Hvor sender routeren nu pakken hen?
+// RIPE NCC viste, hvordan en mere specifik rute fra Pakistan Telecom i 2008 førte trafik til en del af YouTubes adresser på afveje.
+// Kilde · https://ripe56.ripe.net/presentations/Refice-YouTube_Prefix_Hijacking.pdf

@@ -1,28 +1,31 @@
-// HTTP, API-kald og statuskoder · JavaScript
-// Gem filen, og kør den med Node.js. Eksemplerne bruger kun lokale data.
-// Ændr én ting ad gangen, gem, og kør filen igen.
+// Tech ABCs · 2027-01-18
+// Kør med node 2027-01-18.js. Lokale modeller med eksempler. Ingen netværkskald.
 
-// Mandag · Hvad er en HTTP-forespørgsel og et svar?
+// Mandag · Terminologi · Hvad er et HTTP-svar?
 {
-  const kald = {metode:"GET", sti:"/vejr"}
-  console.log(kald.metode + " " + kald.sti)
+  const svar = {status:502}
+  console.log(svar.status)
 }
-// Før ændringen skal du se GET /vejr
-// Din tur · Skift stien til /byer. Hvad beder klienten nu om?
+// Forventet · 502
+// Din tur · Skift status til 200. I begge tilfælde har du et svar.
 
-// Tirsdag · Hvordan beder jeg om vejret i én by?
+// Tirsdag · 101 · Skift byen i et kald. Fik vi et svar?
 {
   const url = new URL("https://eksempel.dk/vejr")
   url.searchParams.set("by","Ribe")
   console.log(url.pathname + url.search)
 }
-// Før ændringen skal du se /vejr?by=Ribe
-// Din tur · Prøv New York og se, hvad der sker med mellemrummet.
+// Forventet · /vejr?by=Ribe
+// Din tur · Prøv New York. Du har bygget en adresse lokalt. Har du modtaget et svar?
 
-// Onsdag · Hvorfor er en 404 noget andet end en timeout?
+// Onsdag · Case · Hvem svarede med 502, da Cloudflare gik ned?
 {
-  const svar = {status:404}
+  const svar = {status:502}
   console.log(svar === null ? "Intet svar" : "HTTP " + svar.status)
 }
-// Før ændringen skal du se HTTP 404
-// Din tur · Skift først til {status:200} og derefter null.
+// Forventet · HTTP 502
+// Din tur · Skift hele værdien af svar til null. Her betyder null, at vi ikke har modtaget et HTTP-svar.
+
+// Ugens udfordring · Vis forskellen på et fejlsvar og tavshed. Hvilket af de to har en statuskode?
+// Da Cloudflare havde nedbrud den 2. juli 2019, kunne serverne ud mod brugerne stadig sende fejlsvar med status 502.
+// Kilde · https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/

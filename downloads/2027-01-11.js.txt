@@ -1,30 +1,31 @@
-// TCP, porte og pålidelig levering · JavaScript
-// Gem filen, og kør den med Node.js. Eksemplerne bruger kun lokale data.
-// Ændr én ting ad gangen, gem, og kør filen igen.
+// Tech ABCs · 2027-01-11
+// Kør med node 2027-01-11.js. Lokale modeller med eksempler. Ingen netværkskald.
 
-// Mandag · Hvad er TCP, en port og en byte?
+// Mandag · Terminologi · Hvad er en TCP-port?
 {
   const mål = {ip:"198.51.100.8", port:443}
   console.log(mål.port)
 }
-// Før ændringen skal du se 443
-// Din tur · Skift porten til 80. Hvad er uændret?
+// Forventet · 443
+// Din tur · Vis mål.ip i stedet. Hvilket felt indeholder portnummeret?
 
-// Tirsdag · Hvordan får jeg teksten i rigtig rækkefølge?
+// Tirsdag · 101 · Skift porten. Hvad sker der med IP-adressen?
 {
-  const dele = [{nr:2,tekst:"jr"},{nr:0,tekst:"ve"}]
-  dele.sort((a,b) => a.nr-b.nr)
-  console.log(dele.map(d => d.tekst).join(""))
+  const ip = "198.51.100.8"
+  const port = 443
+  console.log(ip + ":" + port)
 }
-// Før ændringen skal du se vejr
-// Din tur · Byt om på delenes placering i listen. Kør igen.
+// Forventet · 198.51.100.8:443
+// Din tur · Skift port til 80. Hvilken del af teksten er uændret?
 
-// Onsdag · Hvad gør TCP, når data mangler?
+// Onsdag · Case · Betyder port 443 altid en hjemmeside?
 {
-  const modtaget = [0,1,3]
-  let næste = 0
-  while (modtaget.includes(næste)) næste++
-  console.log(næste)
+  const kort = [{port:443, protokol:"HTTPS"}, {port:443, protokol:"SSH"}]
+  console.log(kort.map(k => k.port + " " + k.protokol).join(" / "))
 }
-// Før ændringen skal du se 2
-// Din tur · Tilføj position 2 og se, hvordan næste forventede position flytter sig.
+// Forventet · 443 HTTPS / 443 SSH
+// Din tur · Vis kun k.port for hvert kort. Protokollerne er angivet på forhånd. Koden undersøger ingen netværkstrafik.
+
+// Ugens udfordring · Skjul feltet protokol i udskriften. Hvad kan du stadig afgøre?
+// GitHub viser, hvordan SSH på ssh.github.com kan bruge port 443, som du også møder ved HTTPS.
+// Kilde · https://docs.github.com/en/authentication/troubleshooting-ssh/using-ssh-over-the-https-port

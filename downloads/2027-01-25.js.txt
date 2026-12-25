@@ -1,33 +1,34 @@
-// JSON, datavalidering og fejlfinding · JavaScript
-// Gem filen, og kør den med Node.js. Eksemplerne bruger kun lokale data.
-// Ændr én ting ad gangen, gem, og kør filen igen.
+// Tech ABCs · 2027-01-25
+// Kør med node 2027-01-25.js. Lokale modeller med eksempler. Ingen netværkskald.
 
-// Mandag · Hvad er headers, body og JSON?
+// Mandag · Terminologi · Hvad er et felt i JSON?
 {
-  const svar = {type:"application/json", body:'{"grader":7}'}
-  console.log(svar.type)
+  const vejr = JSON.parse('{"grader":0}')
+  console.log(vejr.grader)
 }
-// Før ændringen skal du se application/json
-// Din tur · Find nøglen og værdien i svarteksten.
+// Forventet · 0
+// Din tur · Skift værdien til 7. Hvad hedder feltet stadig?
 
-// Tirsdag · Hvordan bliver JSON til grader på skærmen?
+// Tirsdag · 101 · Find temperaturen. Er nul en måling?
 {
-  const body = '{"dage":[{"grader":7},{"grader":0}]}'
-  const vejr = JSON.parse(body)
-  console.log(vejr.dage[0].grader + " °C")
+  const dage = [{grader:7},{grader:0}]
+  const t = dage[1].grader
+  console.log(typeof t === "number" ? t + " °C" : "Mangler data")
 }
-// Før ændringen skal du se 7 °C
-// Din tur · Vælg den anden dag ved at skifte indeks til 1.
+// Forventet · 0 °C
+// Din tur · Erstat {grader:0} med {}. Prøv derefter at vælge den første dag.
 
-// Onsdag · Fra webadresse til vejrudsigt – hvor går det galt?
+// Onsdag · Case · Hvor står temperaturen i MET Norges vejrudsigt?
 {
-  const svar = {status:200, body:'{"grader":0}'}
-  if (!svar) console.log("Intet svar")
-  else if (svar.status !== 200) console.log("HTTP " + svar.status)
-  else {
-    const t = JSON.parse(svar.body).grader
-    console.log(typeof t === "number" ? t + " °C" : "Mangler data")
-  }
+  // Opdigtet prognose med et udsnit af MET Norges felter.
+  const post = {time:"12:00Z", data:{instant:{details:{air_temperature:0}}}}
+  const enheder = {air_temperature:"celsius"}
+  const t = post.data.instant.details.air_temperature
+  console.log(typeof t === "number" ? post.time + " · " + t + " " + enheder.air_temperature : "Mangler data")
 }
-// Før ændringen skal du se 0 °C
-// Din tur · Prøv body med teksten {}, dernæst status 404 og til sidst null som hele svaret.
+// Forventet · 12:00Z · 0 celsius
+// Din tur · Fjern air_temperature:0. Find derefter properties.timeseries[0] og properties.meta.units i kilden.
+
+// Ugens udfordring · Fjern temperaturen fra eksemplet. Kan din visning stadig skelne mellem nul og en manglende værdi?
+// I MET Norges eksempel finder du temperaturen i air_temperature under instant og details. Tidspunktet står på posten, og enheden står i metadata.
+// Kilde · https://docs.api.met.no/doc/ForecastJSON.html

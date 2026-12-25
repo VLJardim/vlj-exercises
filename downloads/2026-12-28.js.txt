@@ -1,28 +1,33 @@
-// Webadresser, DNS og forbindelser · JavaScript
-// Gem filen, og kør den med Node.js. Eksemplerne bruger kun lokale data.
-// Ændr én ting ad gangen, gem, og kør filen igen.
+// Tech ABCs · 2026-12-28
+// Kør med node 2026-12-28.js. Lokale modeller med eksempler. Ingen netværkskald.
 
-// Mandag · Hvad er værtsnavnet i en webadresse?
+// Mandag · Terminologi · Hvad sker der, når jeg skriver en webadresse?
 {
   const url = new URL("https://eksempel.dk/vejr")
   console.log(url.hostname)
 }
-// Før ændringen skal du se eksempel.dk
-// Din tur · Skift /vejr til /kort. Hvorfor er værtsnavnet det samme?
+// Forventet · eksempel.dk
+// Din tur · Skift /vejr til /kort. Skift derefter værtsnavnet til andet.invalid.
 
-// Tirsdag · Hvordan finder DNS en IP-adresse?
+// Tirsdag · 101 · Hvordan finder DNS en IP-adresse?
 {
-  const dns = {"eksempel.dk":"192.0.2.1"}
-  console.log(dns["eksempel.dk"])
+  const tabel = {"eksempel.dk":"192.0.2.1"}
+  const navn = "eksempel.dk"
+  console.log(tabel[navn] ?? "Ukendt navn")
 }
-// Før ændringen skal du se 192.0.2.1
-// Din tur · Prøv et navn, der mangler i tabellen. Tilføj derefter selv navnet.
+// Forventet · 192.0.2.1
+// Din tur · Prøv "vejr.invalid". Hvad mangler i tabellen?
 
-// Onsdag · Hvorfor åbner siden stadig ikke?
+// Onsdag · Case · Hvorfor kunne man ikke nå Facebooks DNS-servere?
 {
-  const ip = "192.0.2.1"
-  const forbindelse = false
-  console.log(ip && forbindelse ? "Åben" : "Lukket")
+  const kanNåServer = false
+  const tabel = {"eksempel.dk":"192.0.2.1"}
+  const navn = "vejr.invalid"
+  console.log(kanNåServer ? (tabel[navn] ?? "Ukendt navn") : "Ingen rute")
 }
-// Før ændringen skal du se Lukket
-// Din tur · Skift false til true. Prøv så med en tom IP-streng.
+// Forventet · Ingen rute
+// Din tur · Sæt kanNåServer til true. Prøv så "eksempel.dk". Modellen kender ruten på forhånd. Et manglende svar alene afslører ikke årsagen.
+
+// Ugens udfordring · Få modellen til at skrive »Ukendt navn«. Hvad skal være på plads, før du kan slå navnet op?
+// Facebook forklarede, at deres DNS-servere stadig kørte den 4. oktober 2021, men at ruterne til dem var trukket tilbage.
+// Kilde · https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/
