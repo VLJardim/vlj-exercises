@@ -1,31 +1,71 @@
-// Tech ABCs · 2027-01-18
-// Kør med node 2027-01-18.js. Lokale modeller med eksempler. Ingen netværkskald.
+// Tech ABCs | 2027-01-18 | Start her
+//
+// Er det første gang? Pak ZIP-filen ud. Åbn LAES-MIG.txt i mappen.
+// Der står, hvordan du installerer Node.js og åbner mappen i VS Code.
+// Læs også guiden på https://github.com/VLJardim/vlj-exercises
+//
+// Klar? Vælg Terminal > New Terminal i VS Code. Skriv
+//     node 2027-01-18.js
+// Tryk på Enter. Du skal se disse tre linjer i terminalen.
+//     502
+//     /vejr?by=Ribe
+//     HTTP 502
+//
+// Linjer med // er forklaringer. Ret kun i koden under dem.
+// const giver en værdi et navn. console.log viser noget i terminalen.
+// Start med mandag. Gem med Ctrl+S på Windows eller Cmd+S på Mac.
+// Klik i terminalen, tryk på pil op og så Enter for at køre igen.
+// Sammenlign kun den linje, du arbejder med. De andre øvelser kører også.
 
-// Mandag · Terminologi · Hvad er et HTTP-svar?
+// Øvelse 1 af 3 · Mandag · Terminologi · Hvad er et HTTP-svar?
+// Se på linje 1 i resultatet. Før du retter noget, står der 502.
+// Find denne tekst i koden til mandag
+//     const svar = {status:502}
+// Skift den til
+//     const svar = {status:200}
+// Gem og kør igen. Hvad tror du, der står på linje 1 nu?
 {
   const svar = {status:502}
   console.log(svar.status)
 }
-// Forventet · 502
-// Din tur · Skift status til 200. I begge tilfælde har du et svar.
+// Linje 1 efter ændringen · 200
+// 200 betyder her, at det gik godt. Både 200 og 502 er svar.
 
-// Tirsdag · 101 · Skift byen i et kald. Fik vi et svar?
+// Øvelse 2 af 3 · Tirsdag · 101 · Skift byen i et kald. Fik vi et svar?
+// Se på linje 2 i resultatet. Før du retter noget, står der /vejr?by=Ribe.
+// Find denne tekst i koden til tirsdag
+//     "Ribe"
+// Skift den til
+//     "New York"
+// Gem og kør igen. Hvad tror du, der står på linje 2 nu?
 {
   const url = new URL("https://eksempel.dk/vejr")
   url.searchParams.set("by","Ribe")
   console.log(url.pathname + url.search)
 }
-// Forventet · /vejr?by=Ribe
-// Din tur · Prøv New York. Du har bygget en adresse lokalt. Har du modtaget et svar?
+// Linje 2 efter ændringen · /vejr?by=New+York
+// Mellemrummet er blevet til et plus i adressen. Vi har kun bygget adressen.
+// Vi har ikke sendt en forespørgsel.
 
-// Onsdag · Case · Hvem svarede med 502, da Cloudflare gik ned?
+// Øvelse 3 af 3 · Onsdag · Case · Hvem svarede med 502, da Cloudflare gik ned?
+// Se på linje 3 i resultatet. Før du retter noget, står der HTTP 502.
+// Find denne tekst i koden til onsdag
+//     const svar = {status:502}
+// Skift den til
+//     const svar = null
+// Gem og kør igen. Hvad tror du, der står på linje 3 nu?
 {
   const svar = {status:502}
   console.log(svar === null ? "Intet svar" : "HTTP " + svar.status)
 }
-// Forventet · HTTP 502
-// Din tur · Skift hele værdien af svar til null. Her betyder null, at vi ikke har modtaget et HTTP-svar.
+// Linje 3 efter ændringen · Intet svar
+// Her bruger vi null til at vise, at vi slet ikke har fået et svar. 502 er
+// derimod en kode i et svar.
 
-// Ugens udfordring · Vis forskellen på et fejlsvar og tavshed. Hvilket af de to har en statuskode?
-// Da Cloudflare havde nedbrud den 2. juli 2019, kunne serverne ud mod brugerne stadig sende fejlsvar med status 502.
+// Ugens udfordring
+// Vis forskellen på et fejlsvar og tavshed. Hvilket af de to har en
+// statuskode?
+//
+// Da Cloudflare havde nedbrud den 2. juli 2019, kunne serverne ud mod
+// brugerne stadig sende fejlsvar med status 502.
 // Kilde · https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/

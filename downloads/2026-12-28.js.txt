@@ -1,33 +1,75 @@
-// Tech ABCs · 2026-12-28
-// Kør med node 2026-12-28.js. Lokale modeller med eksempler. Ingen netværkskald.
+// Tech ABCs | 2026-12-28 | Start her
+//
+// Er det første gang? Pak ZIP-filen ud. Åbn LAES-MIG.txt i mappen.
+// Der står, hvordan du installerer Node.js og åbner mappen i VS Code.
+// Læs også guiden på https://github.com/VLJardim/vlj-exercises
+//
+// Klar? Vælg Terminal > New Terminal i VS Code. Skriv
+//     node 2026-12-28.js
+// Tryk på Enter. Du skal se disse tre linjer i terminalen.
+//     eksempel.dk
+//     192.0.2.1
+//     Ingen rute
+//
+// Linjer med // er forklaringer. Ret kun i koden under dem.
+// const giver en værdi et navn. console.log viser noget i terminalen.
+// Start med mandag. Gem med Ctrl+S på Windows eller Cmd+S på Mac.
+// Klik i terminalen, tryk på pil op og så Enter for at køre igen.
+// Sammenlign kun den linje, du arbejder med. De andre øvelser kører også.
 
-// Mandag · Terminologi · Hvad sker der, når jeg skriver en webadresse?
+// Øvelse 1 af 3 · Mandag · Terminologi · Hvad sker der, når jeg skriver en webadresse?
+// Se på linje 1 i resultatet. Før du retter noget, står der eksempel.dk.
+// Find denne tekst i koden til mandag
+//     https://eksempel.dk/vejr
+// Skift den til
+//     https://eksempel.dk/kort
+// Gem og kør igen. Hvad tror du, der står på linje 1 nu?
 {
   const url = new URL("https://eksempel.dk/vejr")
   console.log(url.hostname)
 }
-// Forventet · eksempel.dk
-// Din tur · Skift /vejr til /kort. Skift derefter værtsnavnet til andet.invalid.
+// Linje 1 efter ændringen · eksempel.dk
+// Du skiftede stien. Værtsnavnet er stadig det samme.
+// Prøv også at skifte https://eksempel.dk/kort
+// til https://andet.invalid/kort. Gem og kør igen. Nu får du andet.invalid.
 
-// Tirsdag · 101 · Hvordan finder DNS en IP-adresse?
+// Øvelse 2 af 3 · Tirsdag · 101 · Hvordan finder DNS en IP-adresse?
+// Se på linje 2 i resultatet. Før du retter noget, står der 192.0.2.1.
+// Find denne tekst i koden til tirsdag
+//     const navn = "eksempel.dk"
+// Skift den til
+//     const navn = "vejr.invalid"
+// Gem og kør igen. Hvad tror du, der står på linje 2 nu?
 {
   const tabel = {"eksempel.dk":"192.0.2.1"}
   const navn = "eksempel.dk"
   console.log(tabel[navn] ?? "Ukendt navn")
 }
-// Forventet · 192.0.2.1
-// Din tur · Prøv "vejr.invalid". Hvad mangler i tabellen?
+// Linje 2 efter ændringen · Ukendt navn
+// Tabellen spiller rollen som en lille telefonbog. Der står kun eksempel.dk
+// i den.
 
-// Onsdag · Case · Hvorfor kunne man ikke nå Facebooks DNS-servere?
+// Øvelse 3 af 3 · Onsdag · Case · Hvorfor kunne man ikke nå Facebooks DNS-servere?
+// Se på linje 3 i resultatet. Før du retter noget, står der Ingen rute.
+// Find denne tekst i koden til onsdag
+//     const kanNåServer = false
+// Skift den til
+//     const kanNåServer = true
+// Gem og kør igen. Hvad tror du, der står på linje 3 nu?
 {
   const kanNåServer = false
   const tabel = {"eksempel.dk":"192.0.2.1"}
   const navn = "vejr.invalid"
   console.log(kanNåServer ? (tabel[navn] ?? "Ukendt navn") : "Ingen rute")
 }
-// Forventet · Ingen rute
-// Din tur · Sæt kanNåServer til true. Prøv så "eksempel.dk". Modellen kender ruten på forhånd. Et manglende svar alene afslører ikke årsagen.
+// Linje 3 efter ændringen · Ukendt navn
+// Nu kan vi nå tabellen og se, at navnet mangler. Før var der ingen vej hen
+// til den. En rigtig fejlbesked fortæller os ikke nødvendigvis hvorfor.
 
-// Ugens udfordring · Få modellen til at skrive »Ukendt navn«. Hvad skal være på plads, før du kan slå navnet op?
-// Facebook forklarede, at deres DNS-servere stadig kørte den 4. oktober 2021, men at ruterne til dem var trukket tilbage.
+// Ugens udfordring
+// Få modellen til at skrive »Ukendt navn«. Hvad skal være på plads, før du
+// kan slå navnet op?
+//
+// Facebook forklarede, at deres DNS-servere stadig kørte den 4. oktober
+// 2021, men at ruterne til dem var trukket tilbage.
 // Kilde · https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/
