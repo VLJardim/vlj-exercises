@@ -1,4 +1,4 @@
-TECH ABCs · Ugen fra 2026-12-28
+Teknologiens ABC · Ugen fra 2026-12-28
 
 Vælg bare én dag. Hver fil virker for sig selv.
 Har du aldrig prøvet at kode? Start med trin 1.
@@ -55,63 +55,122 @@ og tryk på Enter. Kommandoen skal ikke ind i selve filen.
 
 Ser du et tal, der starter med v, f.eks. v24.0.0? Så virker Node.js.
 
-4. Vælg dagens fil
+4. Vælg din dag
 
-Klik på filen i venstre side. Skriv kun kommandoen til den dag,
-du vil prøve, i terminalen. Tryk på Enter. Du får ét svar.
-
-Mandag · Terminologi · Hvad sker der, når jeg skriver en webadresse?
-    node 01-mandag.js
-    Du skal se eksempel.dk
-
-Tirsdag · 101 · Hvordan finder DNS en IP-adresse?
-    node 02-tirsdag.js
-    Du skal se 192.0.2.1
-
-Onsdag · Case · Hvorfor kunne man ikke nå Facebooks DNS-servere?
-    node 03-onsdag.js
-    Du skal se Ingen rute
-
-5. Prøv selv
-
-Ret kun i koden. Linjer med // er forklaringer.
+Åbn dagens fil i VS Code. Skriv kun kommandoen i terminalen.
+Tryk på Enter. Hver fil virker alene og bruger kun lokale eksempler.
+Ingen af programmerne sender billeder eller kontakter tjenester.
 
 01-mandag.js
-Find det her i koden
-    https://eksempel.dk/vejr
-Skift det til
-    https://eksempel.dk/kort
-Gem med Ctrl+S på Windows eller Cmd+S på Mac.
-Klik i terminalen, og kør node 01-mandag.js igen.
+Teknologiens ABC · Mandag · Hvor langt rejser dit billede på Messenger?
 
-Nu står der eksempel.dk.
-Du skiftede stien. Værtsnavnet er stadig det samme.
-Prøv også at skifte https://eksempel.dk/kort
-til https://andet.invalid/kort. Gem og kør igen. Nu får du andet.invalid.
+Din telefon ligger 30 cm fra min. Jeg sender dig et billede på Messenger.
+Din telefon er offline. Får du billedet, hvis jeg rykker tættere på?
+Her følger vi kun billedet fra min telefon via en server til din.
+I modellen betyder true ja og false nej.
+
+I VS Code vælger du Terminal > New Terminal. Skriv
+    node 01-mandag.js
+Tryk på Enter. Du skal se
+Afstand mellem telefonerne: 30 cm
+Billedet er på serveren. Din telefon venter på net.
+
+Linjer med // er forklaringer. Ret i dagens .js-fil.
+Gem efter hver ændring med Ctrl+S (Mac: Cmd+S).
+Klik i terminalen, tryk pil op og så Enter for at køre igen.
+Prøv én ændring ad gangen, og behold den til næste forsøg.
+
+1. Skift afstand fra 30 til 300. Kommer billedet frem nu?
+2. Skift modtagerOnline fra false til true. Hvor er billedet nu?
+3. Skift sendtTilServer fra true til false. Hvor langt nåede det?
+
+Facit
+1. Du ser 300 cm. Telefonen venter stadig på net.
+2. Din telefon henter billedet.
+3. Billedet er stadig kun på min telefon.
+
+Afstanden ændrer tallet på skærmen. Det er de to ja/nej-værdier
+(booleans), der afgør leveringen. Med if og else vælger programmet,
+hvilken besked du får. Modellen måler ingen virkelig rute.
+
+Baggrund · https://engineering.fb.com/wp-content/uploads/2023/12/MessengerEnd-to-EndEncryptionOverview_12-6-2023.pdf#page=17
 
 02-tirsdag.js
-Find det her i koden
-    const navn = "eksempel.dk"
-Skift det til
-    const navn = "vejr.invalid"
-Gem med Ctrl+S på Windows eller Cmd+S på Mac.
-Klik i terminalen, og kør node 02-tirsdag.js igen.
+Teknologiens ABC · Tirsdag · Hvorfor kan du se vejret uden net?
 
-Nu står der Ukendt navn.
-Tabellen spiller rollen som en lille telefonbog. Der står kun eksempel.dk
-i den.
+Åbn vejrudsigten for Aarhus. Slå wi-fi og mobildata fra.
+Giv et point for hver opgave, du klarer uden net.
+1. Gang 7 med 8 på lommeregneren.
+2. Start en nedtælling på ti sekunder.
+3. Tag et billede.
+4. Åbn det i galleriet.
+5. Hent en NY vejrudsigt for Aarhus. Tjek tidspunktet for opdateringen.
+Kan du ikke se, om den er ny? Skriv et spørgsmålstegn ved den.
+Slå forbindelserne til igen. Hvor mange point fik du?
+Her bruger vi opdigtede temperaturer. Hvad viser appen uden net?
+
+I VS Code vælger du Terminal > New Terminal. Skriv
+    node 02-tirsdag.js
+Tryk på Enter. Du skal se
+Gemt fra tidligere: 8 °C
+
+Linjer med // er forklaringer. Ret i dagens .js-fil.
+Gem efter hver ændring med Ctrl+S (Mac: Cmd+S).
+Klik i terminalen, tryk pil op og så Enter for at køre igen.
+Prøv én ændring ad gangen, og behold den til næste forsøg.
+
+1. Skift gemt fra 8 til 0. Kan appen stadig vise en temperatur?
+2. Skift gemt fra 0 til null. Det betyder, at der ingen kopi er.
+3. Skift online fra false til true. Hvad viser appen nu?
+
+Facit
+1. Gemt fra tidligere: 0 °C
+2. Ingen vejrudsigt at vise.
+3. Hentet nu: 11 °C
+
+En cache er en gemt kopi. Nul grader er en temperatur. Med testen
+gemt !== null spørger vi, om der overhovedet findes en værdi.
+
+Baggrund · https://developer.android.com/topic/architecture/data-layer/offline-first
 
 03-onsdag.js
-Find det her i koden
-    const kanNåServer = false
-Skift det til
-    const kanNåServer = true
-Gem med Ctrl+S på Windows eller Cmd+S på Mac.
-Klik i terminalen, og kør node 03-onsdag.js igen.
+Teknologiens ABC · Onsdag · Hvordan kan tre apps gå ned på én gang?
 
-Nu står der Ukendt navn.
-Nu kan vi nå tabellen og se, at navnet mangler. Før var der ingen vej hen
-til den. En rigtig fejlbesked fortæller os ikke nødvendigvis hvorfor.
+Du prøver Facebook, Instagram og WhatsApp. Ingen af dem svarer.
+Vil det hjælpe at skifte til mobildata? Gæt, før du prøver.
+DNS hjælper med at finde adressen på en tjeneste. Her deler alle tre
+apps en vej til DNS. Vi ser kun på opslaget og ser bort fra gemte svar.
+
+I VS Code vælger du Terminal > New Terminal. Skriv
+    node 03-onsdag.js
+Tryk på Enter. Du skal se
+Du bruger Wi-fi
+Facebook – ingen vej til DNS-serveren
+Instagram – ingen vej til DNS-serveren
+WhatsApp – ingen vej til DNS-serveren
+
+Linjer med // er forklaringer. Ret i dagens .js-fil.
+Gem efter hver ændring med Ctrl+S (Mac: Cmd+S).
+Klik i terminalen, tryk pil op og så Enter for at køre igen.
+Prøv én ændring ad gangen, og behold den til næste forsøg.
+
+1. Skift "Wi-fi" til "Mobildata". Behold anførselstegnene.
+2. Skift ruteTilDNS fra false til true.
+3. Lad ruten være åben, og skift dnsKører fra true til false.
+
+Facit
+1. Alle tre mangler stadig en vej til DNS-serveren.
+2. Nu kan alle tre adresser slås op.
+3. Nu er selve DNS-serveren stoppet. Det er en anden fejl.
+
+Løkken med for gentager samme tjek for hvert navn. Den 4. oktober 2021
+kørte Facebooks DNS-servere stadig, men ruterne til dem var trukket tilbage.
+
+Ekstra udfordring
+Sæt både dnsKører og ruteTilDNS til true. Kan du få opslagene til at
+lykkes for alle tre og bagefter lade kun Instagram fejle?
+
+Baggrund · https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/
 
 Hvis du går i stå
 

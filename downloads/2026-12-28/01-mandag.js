@@ -1,26 +1,46 @@
-// Tech ABCs · Ugen fra 2026-12-28
-// Mandag · Terminologi · Hvad sker der, når jeg skriver en webadresse?
+// Teknologiens ABC · Mandag · Hvor langt rejser dit billede på Messenger?
 //
-// Første gang? Åbn LAES-MIG.txt i den udpakkede mappe.
-// Åbn mappen i VS Code, og vælg Terminal > New Terminal.
-// Skriv node 01-mandag.js i terminalen, og tryk på Enter.
-// Du skal se eksempel.dk.
+// Din telefon ligger 30 cm fra min. Jeg sender dig et billede på Messenger.
+// Din telefon er offline. Får du billedet, hvis jeg rykker tættere på?
+// Her følger vi kun billedet fra min telefon via en server til din.
+// I modellen betyder true ja og false nej.
+//
+// Første gang? Følg LAES-MIG.txt i den udpakkede mappe.
+// I VS Code vælger du Terminal > New Terminal. Skriv
+//     node 01-mandag.js
+// Tryk på Enter. Du skal se
+// Afstand mellem telefonerne: 30 cm
+// Billedet er på serveren. Din telefon venter på net.
 //
 // Linjer med // er forklaringer. Ret i koden herunder.
-// const giver en værdi et navn. console.log viser svaret i terminalen.
-// Find det her i koden
-//     https://eksempel.dk/vejr
-// Skift det til
-//     https://eksempel.dk/kort
-// Gem med Ctrl+S på Windows eller Cmd+S på Mac.
-// Klik i terminalen, og kør node 01-mandag.js igen.
+// Gem efter hver ændring med Ctrl+S (Mac: Cmd+S).
+// Klik i terminalen, tryk pil op og så Enter for at køre igen.
+// Prøv én ændring ad gangen, og behold den til næste forsøg.
 
-{
-  const url = new URL("https://eksempel.dk/vejr")
-  console.log(url.hostname)
+const afstand = 30
+const sendtTilServer = true
+const modtagerOnline = false
+
+console.log("Afstand mellem telefonerne:", afstand, "cm")
+if (!sendtTilServer) {
+  console.log("Billedet er stadig kun på min telefon.")
+} else if (!modtagerOnline) {
+  console.log("Billedet er på serveren. Din telefon venter på net.")
+} else {
+  console.log("Din telefon har hentet billedet.")
 }
 
-// Nu står der eksempel.dk.
-// Du skiftede stien. Værtsnavnet er stadig det samme.
-// Prøv også at skifte https://eksempel.dk/kort
-// til https://andet.invalid/kort. Gem og kør igen. Nu får du andet.invalid.
+// 1. Skift afstand fra 30 til 300. Kommer billedet frem nu?
+// 2. Skift modtagerOnline fra false til true. Hvor er billedet nu?
+// 3. Skift sendtTilServer fra true til false. Hvor langt nåede det?
+//
+// Facit
+// 1. Du ser 300 cm. Telefonen venter stadig på net.
+// 2. Din telefon henter billedet.
+// 3. Billedet er stadig kun på min telefon.
+//
+// Afstanden ændrer tallet på skærmen. Det er de to ja/nej-værdier
+// (booleans), der afgør leveringen. Med if og else vælger programmet,
+// hvilken besked du får. Modellen måler ingen virkelig rute.
+//
+// Baggrund · https://engineering.fb.com/wp-content/uploads/2023/12/MessengerEnd-to-EndEncryptionOverview_12-6-2023.pdf#page=17

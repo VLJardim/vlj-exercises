@@ -1,10 +1,10 @@
-# Tech ABCs · Din første JavaScript-øvelse
+# Teknologiens ABC · Din første JavaScript-øvelse
 
-Har du aldrig prøvet at kode? Begynd med **Webadresser og DNS**. Du skal bare få ét svar frem på skærmen og prøve at ændre én ting. Du kan læse koden direkte her på GitHub uden at installere noget. Hvis du vil prøve selv, så brug en computer og hent ugens ZIP.
+Har du aldrig prøvet at kode? Begynd med **Messenger, vejr og nedbrud**. Du skal bare få et resultat frem på skærmen og prøve at ændre én ting. Du kan læse koden direkte her på GitHub uden at installere noget. Hvis du vil prøve selv, så brug en computer og hent ugens ZIP.
 
 | Uge fra | Emne | Med guide | Læs koden | | |
 |---|---|---|---|---|---|
-| 2026-12-28 | Webadresser og DNS | [Hent ZIP](https://raw.githubusercontent.com/VLJardim/vlj-exercises/main/downloads/2026-12-28.zip) | [Mandag](downloads/2026-12-28/01-mandag.js) | [Tirsdag](downloads/2026-12-28/02-tirsdag.js) | [Onsdag](downloads/2026-12-28/03-onsdag.js) |
+| 2026-12-28 | Messenger, vejr og nedbrud | [Hent ZIP](https://raw.githubusercontent.com/VLJardim/vlj-exercises/main/downloads/2026-12-28.zip) | [Mandag](downloads/2026-12-28/01-mandag.js) | [Tirsdag](downloads/2026-12-28/02-tirsdag.js) | [Onsdag](downloads/2026-12-28/03-onsdag.js) |
 | 2027-01-04 | IP-pakker og routere | [Hent ZIP](https://raw.githubusercontent.com/VLJardim/vlj-exercises/main/downloads/2027-01-04.zip) | [Mandag](downloads/2027-01-04/01-mandag.js) | [Tirsdag](downloads/2027-01-04/02-tirsdag.js) | [Onsdag](downloads/2027-01-04/03-onsdag.js) |
 | 2027-01-11 | TCP og porte | [Hent ZIP](https://raw.githubusercontent.com/VLJardim/vlj-exercises/main/downloads/2027-01-11.zip) | [Mandag](downloads/2027-01-11/01-mandag.js) | [Tirsdag](downloads/2027-01-11/02-tirsdag.js) | [Onsdag](downloads/2027-01-11/03-onsdag.js) |
 | 2027-01-18 | HTTP og fejlsvar | [Hent ZIP](https://raw.githubusercontent.com/VLJardim/vlj-exercises/main/downloads/2027-01-18.zip) | [Mandag](downloads/2027-01-18/01-mandag.js) | [Tirsdag](downloads/2027-01-18/02-tirsdag.js) | [Onsdag](downloads/2027-01-18/03-onsdag.js) |
@@ -37,31 +37,23 @@ LTS er den version af Node.js, der får support i længere tid. Behold standardv
 3. Vælg **Terminal → New Terminal**. Nu åbner der et felt nederst. Det er her, du skriver kommandoerne. Selve koden står ovenover.
 4. Skriv `node --version` i feltet nederst, og tryk på Enter. Ser du et versionsnummer, der begynder med `v`? Så er du klar.
 
-### 4. Kør den første øvelse
+### 4. Vælg dagens fil
 
-Vælg én dag. Skriv kommandoen i terminalen, og tryk på Enter. Her er svarene for **Webadresser og DNS**. Andre uger har deres egne svar i LAES-MIG.txt.
+Åbn én fil i den udpakkede mappe. Skriv kommandoen i terminalen, og tryk på Enter. Her er den første uge.
 
-| Dag | Kommando | Det ser du |
+| Dag | Kommando | Hvad sker der? |
 |---|---|---|
-| Mandag | `node 01-mandag.js` | `eksempel.dk` |
-| Tirsdag | `node 02-tirsdag.js` | `192.0.2.1` |
-| Onsdag | `node 03-onsdag.js` | `Ingen rute` |
+| Mandag | `node 01-mandag.js` | Billedet er på serveren. Modtageren venter på net. |
+| Tirsdag | `node 02-tirsdag.js` | Du ser en gemt temperatur på 8 °C. Prøv også de fem opgaver på din telefon. |
+| Onsdag | `node 03-onsdag.js` | Alle tre apps mangler en vej til DNS-serveren. |
 
-**“Ingen rute” er det rigtige svar i den tredje øvelse.** Der er ikke noget galt med din internetforbindelse. Koden bruger lokale eksempler.
+### 5. Kommer billedet frem, hvis du flytter telefonen?
 
-### 5. Ret én ting, og se hvad der sker
+Åbn `01-mandag.js` fra 28. december. Find `const afstand = 30`, og skift 30 til 300. Linjer med `//` er forklaringer. Gem med **Ctrl+S** (Mac **Cmd+S**). Klik i terminalen, tryk på **pil op** og derefter **Enter**.
 
-Find linjen med `const url` i mandagens kode. Linjer med `//` er forklaringer, så dem kan du lade stå.
+Nu står der 300 cm. Din telefon venter stadig på net. Skift `const modtagerOnline = false` til `const modtagerOnline = true`. Gem og kør igen. Nu har din telefon hentet billedet. Det er en lokal model. Der bliver ikke sendt noget.
 
-```js
-const url = new URL("https://eksempel.dk/vejr")
-```
-
-Skift kun `/vejr` til `/kort`. Gem med **Ctrl+S** på Windows eller **Cmd+S** på Mac. Klik nederst i terminalen, tryk på **pil op** for at hente sidste kommando og så **Enter**.
-
-Der står stadig `eksempel.dk` i terminalen. Det er meningen. Du har ændret stien, og det er værtsnavnet, koden viser. Prøv nu at ændre `eksempel.dk` til `andet.invalid` samme sted. Gem og kør igen. Nu skal du se `andet.invalid`.
-
-De andre uger har samme opbygning. I hver fil viser jeg dig, hvad du skal ændre, og hvad du skal se i terminalen.
+I hver fil finder du tre forsøg og svarene. Gem gerne onsdagens ekstra udfordring til sidst.
 
 ## Hvis du går i stå
 
